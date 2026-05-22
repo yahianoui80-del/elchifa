@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Montserrat:wght@300;400;500;600;700;800;900&family=Cairo:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Poppins", "Cairo", sans-serif;
+  --font-sans: "Montserrat", "Cairo", sans-serif;
+  
+  --color-primary: var(--primary-color, #003d9b);
+  --color-secondary: var(--secondary-color, #006399);
+  --color-tertiary: #004f20;
+  --color-surface: #f7f9fb;
+  --color-surface-container: #eceef0;
+  --color-on-surface: #191c1e;
+  --color-on-surface-variant: #434654;
+  --color-outline-variant: #c3c6d6;
+  
+  --radius-xl: 0.5rem;
+  --radius-2xl: 1rem;
+}
+
+@layer base {
+  html {
+    direction: rtl;
+  }
+  body {
+    @apply bg-surface text-on-surface font-sans;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight text-on-surface;
+  }
+}
+
+.medical-gradient {
+  background: linear-gradient(135deg, #f7f9fb 0%, #eceef0 100%);
+}
+
+.glass-card {
+  @apply bg-white/80 backdrop-blur-md border border-outline-variant;
+}
+

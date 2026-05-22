@@ -1,0 +1,145 @@
+{
+  "entities": {
+    "Patient": {
+      "title": "Patient",
+      "description": "A medical patient record",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier of the patient"
+        },
+        "name": {
+          "type": "string",
+          "description": "Full name of the patient"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Phone number of the patient"
+        },
+        "gender": {
+          "type": "string",
+          "enum": ["male", "female"],
+          "description": "Gender of the patient"
+        },
+        "age": {
+          "type": "number",
+          "description": "Age of the patient"
+        },
+        "history": {
+          "type": "array",
+          "description": "Medical history logs"
+        }
+      },
+      "required": ["id", "name", "phone", "gender", "age"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "A scheduled medical visit",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier of the appointment"
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the booking patient"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Contact phone number"
+        },
+        "date": {
+          "type": "string",
+          "description": "Date of appointment (YYYY-MM-DD)"
+        },
+        "time": {
+          "type": "string",
+          "description": "Time of appointment (HH:MM)"
+        },
+        "service": {
+          "type": "string",
+          "description": "Medical service required"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed"],
+          "description": "Booking status"
+        }
+      },
+      "required": ["id", "name", "phone", "date", "time", "service", "status"]
+    },
+    "User": {
+      "title": "Clinic User",
+      "description": "An administrative user account",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string"
+        },
+        "password": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        }
+      },
+      "required": ["id", "username", "password", "role"]
+    },
+    "Profile": {
+      "title": "Doctor Profile",
+      "description": "The professional bio and information of the main doctor",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "bio": {
+          "type": "string"
+        },
+        "experience": {
+          "type": "string"
+        },
+        "specialty": {
+          "type": "string"
+        },
+        "imageUrl": {
+          "type": "string"
+        },
+        "services": {
+          "type": "array"
+        },
+        "contact": {
+          "type": "object"
+        }
+      },
+      "required": ["name", "title", "bio", "experience", "specialty", "imageUrl", "services", "contact"]
+    }
+  },
+  "firestore": {
+    "patients": {
+      "schema": "Patient",
+      "description": "Stored clinic patients list"
+    },
+    "appointments": {
+      "schema": "Appointment",
+      "description": "Patient appointment listings"
+    },
+    "users": {
+      "schema": "User",
+      "description": "Authorized administrative accounts"
+    },
+    "profile": {
+      "schema": "Profile",
+      "description": "Doctor profile and pricing config"
+    }
+  }
+}

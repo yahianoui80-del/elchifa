@@ -1,0 +1,6 @@
+{
+  "name": "عيادة الشفاء - نظام الإدارة الطبية",
+  "description": "نظام احترافي لإدارة العيادات الطبية، المواعيد، وسجلات المرضى مع واجهة عربية متكاملة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
